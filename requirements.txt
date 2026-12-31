@@ -1,0 +1,1 @@
+﻿browser-use>=1.0.0nscikit-learn>=1.4.0npandas>=2.0.0nnumpy>=1.26.0nmatplotlib>=3.8.0npython-dotenv>=1.0.0nplaywright>=1.42.0

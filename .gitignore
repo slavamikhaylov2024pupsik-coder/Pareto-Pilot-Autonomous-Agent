@@ -1,0 +1,6 @@
+.env
+session/
+session_bu/
+downloads/
+__pycache__/
+*.csv
