@@ -5,7 +5,7 @@ from sklearn.preprocessing import StandardScaler
 def extract_feats(paths):
 	feats = list(); tf = tv.transforms.Resize((32, 32), antialias=True)
 	for p in paths:
-		im = tf(tv.io.read_image(p).float() / 255.0); g = im.mean(dim=0)
+		im = tf(tv.io.read_image(p, mode=tv.io.ImageReadMode.RGB).float() / 255.0); g = im.mean(dim=0)
 		gx = torch.abs(g[:, 1:] - g[:, :-1]).mean(dim=0).numpy()
 		gy = torch.abs(g[1:, :] - g[:-1, :]).mean(dim=1).numpy()
 		feats.append(np.concatenate((g.flatten().numpy(), gx, gy, im.mean(dim=(1,2)).numpy())))
@@ -18,7 +18,7 @@ def run_v4_cv(train_csv='train.csv', test_csv='test.csv', img_dir='images', out_
 	Xt = extract_feats([os.path.join(img_dir, str(x)) for x in te[id_col]])
 	sc = StandardScaler(); Xs = sc.fit_transform(X); Xts = sc.transform(Xt)
 	m1 = ExtraTreesClassifier(n_estimators=300, random_state=42, n_jobs=-1).fit(Xs, tr[target])
-	m2 = LogisticRegression(max_iter=1000, alpha=0.5).fit(Xs, tr[target])
+	m2 = LogisticRegression(max_iter=1000, C=0.5).fit(Xs, tr[target])
 	classes = m1.classes_; y_idx = np.searchsorted(classes, tr[target].values)
 	net = torch.nn.Sequential(torch.nn.Linear(Xs.shape[1], 256), torch.nn.GELU(), torch.nn.Dropout(0.2), torch.nn.Linear(256, len(classes))).to(dev)
 	opt = torch.optim.AdamW(net.parameters(), lr=2e-3); loss_fn = torch.nn.CrossEntropyLoss()
