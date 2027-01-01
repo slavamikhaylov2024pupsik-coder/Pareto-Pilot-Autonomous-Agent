@@ -1,7 +1,8 @@
 import math, re, time, numpy as np, pandas as pd
 from collections import Counter
 from sklearn.feature_extraction.text import TfidfVectorizer
-def tok(s): return re.findall(r'[а-яёa-z0-9]+', str(s).lower())
+def ru_stem(w): return re.sub(r'(ами|ями|ого|его|ому|ему|ыми|ими|иях|иям|ах|ях|ов|ев|ей|ом|ем|ам|ям|ую|юю|ая|яя|ое|ее|ые|ие|ый|ий|ой|ть|ти|ся|сь|ет|ут|ют|ит|ат|ят|ал|ала|али|а|я|о|е|у|ю|ы|и|ь)$', '', w) if len(w)>4 else w
+def tok(s): return [ru_stem(w) for w in re.findall(r'[а-яёa-z0-9]+', str(s).lower())]
 def bm25_scores(docs_tok, queries_tok, k1=1.5, b=0.75):
 	N = len(docs_tok); avgdl = sum(len(d) for d in docs_tok) / max(1, N)
 	df = Counter(w for d in docs_tok for w in set(d))
