@@ -20,7 +20,7 @@ def run_v4_cv(train_csv='train.csv', test_csv='test.csv', img_dir='images', out_
 	m1 = ExtraTreesClassifier(n_estimators=300, random_state=42, n_jobs=-1).fit(Xs, tr[target])
 	m2 = LogisticRegression(max_iter=1000, alpha=0.5).fit(Xs, tr[target])
 	classes = m1.classes_; y_idx = np.searchsorted(classes, tr[target].values)
-	net = torch.nn.Sequential(torch.nn.Linear(Xs.shape, 256), torch.nn.GELU(), torch.nn.Dropout(0.2), torch.nn.Linear(256, len(classes))).to(dev)
+	net = torch.nn.Sequential(torch.nn.Linear(Xs.shape[1], 256), torch.nn.GELU(), torch.nn.Dropout(0.2), torch.nn.Linear(256, len(classes))).to(dev)
 	opt = torch.optim.AdamW(net.parameters(), lr=2e-3); loss_fn = torch.nn.CrossEntropyLoss()
 	xt_t = torch.tensor(Xs, device=dev); yt_t = torch.tensor(y_idx, dtype=torch.long, device=dev)
 	for _ in range(40): opt.zero_grad(); loss_fn(net(xt_t), yt_t).backward(); opt.step()
