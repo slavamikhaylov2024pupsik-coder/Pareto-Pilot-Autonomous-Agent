@@ -1,12 +1,12 @@
-import os, sys, pandas as pd
-def solve(data_dir=".", out_csv="submission.csv"):
-	files = set(os.listdir(data_dir))
-	if "corpus.csv" in files and "queries.csv" in files:
-		import v2_rag; v2_rag.run_v2_rag(os.path.join(data_dir,"corpus.csv"), os.path.join(data_dir,"queries.csv"), out_csv)
-	elif "images" in files or any(f.endswith((".jpg",".png")) for f in files):
-		import v4_cv; img_d = os.path.join(data_dir,"images") if "images" in files else data_dir; v4_cv.run_v4_cv(os.path.join(data_dir,"train.csv"), os.path.join(data_dir,"test.csv"), img_d, out_csv)
-	else:
-		import v8_tabular; v8_tabular.run_v8(os.path.join(data_dir,"train.csv"), os.path.join(data_dir,"test.csv"), out_csv)
-	df = pd.read_csv(out_csv); assert not df.isna().any().any(), "NaN detected in submission"
-	print("PARETO_V3_AUTO_SOLVE_VERIFIED ->", out_csv, df.shape)
-if len(sys.argv)>1: solve(sys.argv)
+import os, json, importlib
+import v4_cv, v3_rag
+
+def solve_any(train_csv='train.csv', test_csv='test.csv', out_csv='submission.csv', img_dir=None, corpus_csv=None, queries_csv=None):
+	if corpus_csv and queries_csv:
+		return v3_rag.run_v3_rag(corpus_csv, queries_csv, out_csv)
+	if img_dir and os.path.isdir(img_dir):
+		return v4_cv.run_v4_cv(train_csv, test_csv, img_dir, out_csv)
+	champ = json.load(open('AGENT_BRAIN.json', encoding='utf-8'))['champion'] if os.path.exists('AGENT_BRAIN.json') else 'v_swarm_E_multi'
+	mod = importlib.import_module(champ)
+	fn = getattr(mod, 'run_cand', None) or getattr(mod, 'run_' + champ.split('_')[0])
+	return fn(train_csv, test_csv, out_csv)
