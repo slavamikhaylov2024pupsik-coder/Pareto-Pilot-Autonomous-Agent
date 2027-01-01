@@ -58,7 +58,7 @@ def run_cand(train_csv='train.csv', test_csv='test.csv', out_csv='submission.csv
 		nc = len(classes)
 		oof = np.zeros((len(tr), nc, 3)); sub = np.zeros((len(te), nc, 3))
 		for tr_i, va_i in cv.split(X_sel, y):
-			models = (CalibratedClassifierCV(HistGradientBoostingClassifier(random_state=42), cv=3), ExtraTreesClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1), MLPClassifier(hidden_layer_sizes=(128,64), max_iter=350, random_state=42))
+			models = (CalibratedClassifierCV(HistGradientBoostingClassifier(min_samples_leaf=8 if len(X) < 800 else 20, random_state=42), cv=3), ExtraTreesClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1), MLPClassifier(hidden_layer_sizes=(128,64), max_iter=350, random_state=42))
 			for mi, m in enumerate(models):
 				m.fit(X_sel[tr_i], y[tr_i])
 				oof[va_i, :, mi] = m.predict_proba(X_sel[va_i])
@@ -76,7 +76,7 @@ def run_cand(train_csv='train.csv', test_csv='test.csv', out_csv='submission.csv
 	else:
 		oof = np.zeros((len(tr), 3)); sub = np.zeros((len(te), 3))
 		for tr_i, va_i in cv.split(X_sel, y):
-			models = (CalibratedClassifierCV(HistGradientBoostingClassifier(random_state=42), cv=3), ExtraTreesClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1), MLPClassifier(hidden_layer_sizes=(128,64), max_iter=350, random_state=42)) if is_clf else (HistGradientBoostingRegressor(random_state=42), ExtraTreesRegressor(n_estimators=200, random_state=42, n_jobs=-1), RidgeCV())
+			models = (CalibratedClassifierCV(HistGradientBoostingClassifier(min_samples_leaf=8 if len(X) < 800 else 20, random_state=42), cv=3), ExtraTreesClassifier(n_estimators=200, class_weight='balanced', random_state=42, n_jobs=-1), MLPClassifier(hidden_layer_sizes=(128,64), max_iter=350, random_state=42)) if is_clf else (HistGradientBoostingRegressor(random_state=42), ExtraTreesRegressor(n_estimators=200, random_state=42, n_jobs=-1), RidgeCV())
 			for mi, m in enumerate(models):
 				m.fit(X_sel[tr_i], y[tr_i])
 				oof[va_i, mi] = m.predict_proba(X_sel[va_i])[:, 1] if is_bin else m.predict(X_sel[va_i])
