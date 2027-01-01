@@ -1,0 +1,16 @@
+name: Pareto-Pilot Autonomous CI
+on: [push, pull_request]
+jobs:
+  verify-solvers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install numpy scipy pandas scikit-learn
+      - name: Compile and run smoke test
+        run: |
+          python -m py_compile v_swarm_E_multi.py
+          python -c "import pandas as pd, v_swarm_E_multi; from sklearn.datasets import load_breast_cancer; X, y = load_breast_cancer(return_X_y=True, as_frame=True); df = X.copy(); df.insert(0, 'id', range(len(df))); df['target'] = y; df.iloc[:400].to_csv('tr.csv', index=False); df.iloc[400:].drop(columns=['target']).to_csv('te.csv', index=False); v_swarm_E_multi.run_cand('tr.csv', 'te.csv', 'sub.csv', n_splits=3); assert len(pd.read_csv('sub.csv')) == len(df) - 400; print('CI_SMOKE_PASS')"
