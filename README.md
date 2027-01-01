@@ -1,18 +1,29 @@
 # Pareto-Pilot: Autonomous Web Execution & Multi-Output ML Framework
 
+[![CI](https://github.com/slavamikhaylov2024pupsik-coder/Pareto-Pilot-Autonomous-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/slavamikhaylov2024pupsik-coder/Pareto-Pilot-Autonomous-Agent/actions/workflows/ci.yml)
+
+
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--3811--1269-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-3811-1269)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25831038.svg)](https://doi.org/10.5281/zenodo.25831038)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25760156.svg)](https://doi.org/10.5281/zenodo.25760156)
 
 
+
+
 An open-source execution and machine learning framework combining persistent Chromium CDP automation, transactional filesystem guardrails, and evolutionary multi-modal solvers (Tabular, Computer Vision, and RAG).
+
+
 
 
 ![Pareto-Pilot ML Benchmark](pareto_ml_benchmark.png)
 
 
+
+
 ## Verified Benchmarks
+
+
 
 
 | Domain | Module | Metric | Result |
@@ -23,7 +34,11 @@ An open-source execution and machine learning framework combining persistent Chr
 | **Information Retrieval** | `v2_rag.py` | Recall@1 / Recall@5 | **1.0000** / **1.0000** (0.03s) |
 
 
+
+
 ## Core Architecture
+
+
 
 
 1. **Unified Olympiad Router (`auto_solve.py`):** Automatically detects task modality (Tabular CSV, Image folder, or Text corpus) and dispatches to the best verified solver.
@@ -31,10 +46,15 @@ An open-source execution and machine learning framework combining persistent Chr
 3. **Persistent Browser & Radar (`bot_browser.py`, `radar_max.py`):** Connects to an isolated Chromium CDP session with eligibility filtering for student competitions.
 
 
+
+
 ## Author & Preprints
+
+
 
 
 - **Author:** Vyacheslav Mikhaylov (School No. 64, Orenburg, Russia)
 - **ORCID:** [0009-0006-3811-1269](https://orcid.org/0009-0006-3811-1269)
 - **Preprint (Zenodo / CERN):** [DOI 10.5281/zenodo.25831038](https://doi.org/10.5281/zenodo.25831038)
+
 
